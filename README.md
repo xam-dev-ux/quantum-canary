@@ -100,6 +100,12 @@ Read it with these assumptions, several of which favour the hook:
   latency can make it arrive too late.
 - On a 5% move the hook reduces the LP loss; it does not remove it.
 
+## Onchain evidence
+
+- Override fee on a real swap (Phase 0 gate): [12345 pips](https://sepolia.basescan.org/tx/0x9ccd8f3cb76cbc05187b4d973ff8827057bc06e4f73d60b029d7ee523ecbf70d)
+- Real 3 December reading published: [NOTICE](https://sepolia.basescan.org/tx/0x711f06a5a52a8be4e77eb0c0e79663c63e9858877a80df12379f5a7b337f8f50)
+- Swap on the hook pool during a **simulated** ALERT paid [9936 pips (0.99%)](https://sepolia.basescan.org/tx/0x77966115c2fada1f1141fc8684acfd14343b18dcfb0178bc2c3a898b3439c194) instead of the 500 base fee
+
 ## What is real and what is simulated
 
 | Real | Simulated or mock |

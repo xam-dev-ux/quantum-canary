@@ -29,3 +29,4 @@ Verbatim, in the original Spanish. Credentials are redacted.
 20. Pasted Vercel 404 page.
 21. "por que nbo veo archivos en el explorr en vscode" and pasted Vercel deployment details. The
     human created the Vercel project.
+22. Pasted output of the human-run demo swap.

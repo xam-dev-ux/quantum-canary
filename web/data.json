@@ -284,6 +284,31 @@
     }
    ],
    "tx": "0xac2982ffa25e405a5a93cffe6e324611c6a0482eefe99a3cc408da0a3f24f178"
+  },
+  {
+   "at": "2026-12-05T19:07:05.720Z",
+   "status": "published",
+   "txid": "simulated-sweep-1",
+   "simulated": true,
+   "level": "ALERT",
+   "confidenceBps": 6000,
+   "ttlSeconds": 3600,
+   "satsMoved": 70000000000,
+   "label": "pattern consistent with an unauthorized sweep",
+   "verdict": "[SIMULATED] Pattern consistent with an unauthorized sweep: 700 BTC from 14 old coins. 100% of value goes to outputs that keep the public key hidden; 14 old coins, created 73700 blocks apart (look unrelated).",
+   "signals": [
+    {
+     "id": "destination-hides-key",
+     "points": "migration",
+     "detail": "100% of value goes to outputs that keep the public key hidden"
+    },
+    {
+     "id": "several-old-inputs",
+     "points": "sweep",
+     "detail": "14 old coins, created 73700 blocks apart (look unrelated)"
+    }
+   ],
+   "tx": "0x91c5e9e099b3b841186355ca8b1f45f86331fe9e45ede7b97fb667542aee4854"
   }
  ]
 }

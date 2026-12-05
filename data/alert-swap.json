@@ -1,0 +1,8 @@
+{
+  "note": "Swap on the demo pool while a SIMULATED ALERT reading was active",
+  "publishTx": "0x91c5e9e099b3b841186355ca8b1f45f86331fe9e45ede7b97fb667542aee4854",
+  "swapTx": "0x77966115c2fada1f1141fc8684acfd14343b18dcfb0178bc2c3a898b3439c194",
+  "block": 67878875,
+  "feeInSwapEventPips": 9936,
+  "baseFeePips": 500
+}
