@@ -1,0 +1,10 @@
+{
+  "description": "Real Bitcoin mainnet movements of 3 December 2026. Each txid was checked through mempool.space: it spends a 50 BTC P2PK output.",
+  "verifiedAt": "2026-12-05",
+  "transactions": [
+    { "txid": "7cf89236c67321d5b8017086ab7d9094e164307cb4e17ec55858a9e88c49fc8b", "blockHeight": 978583, "blockTime": "2026-12-03T05:50:51Z", "p2pkCoinHeight": 32512, "source": "https://www.coindesk.com/markets/2026/12/03/four-satoshi-era-wallets-move-50-btc-each-after-nearly-17-years" },
+    { "txid": "8d27b105b70a3cddd72d017118df01668ba07984b0e9159627bd4901b485c58b", "blockHeight": 978584, "blockTime": "2026-12-03T05:59:02Z", "p2pkCoinHeight": 30629, "source": "https://www.coindesk.com/markets/2026/12/03/four-satoshi-era-wallets-move-50-btc-each-after-nearly-17-years" },
+    { "txid": "b117b640cdc078b90eded0c9d45aab859ebeb4c7de1fa3dcd22ead94c635e7cb", "blockHeight": 978586, "blockTime": "2026-12-03T06:18:45Z", "p2pkCoinHeight": 33888, "source": "https://www.coindesk.com/markets/2026/12/03/four-satoshi-era-wallets-move-50-btc-each-after-nearly-17-years" },
+    { "txid": "3eada1824dca4739f4ca606c92725632a19b33264a91bacdb34a390603052ff8", "blockHeight": 978594, "blockTime": "2026-12-03T08:18:37Z", "p2pkCoinHeight": 33576, "source": "https://www.coindesk.com/markets/2026/12/03/four-satoshi-era-wallets-move-50-btc-each-after-nearly-17-years" }
+  ]
+}
