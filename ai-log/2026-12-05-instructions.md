@@ -30,3 +30,4 @@ Verbatim, in the original Spanish. Credentials are redacted.
 21. "por que nbo veo archivos en el explorr en vscode" and pasted Vercel deployment details. The
     human created the Vercel project.
 22. Pasted output of the human-run demo swap.
+23. Pasted ETHGlobal submission form fields (text fields, then logo, cover and screenshots).

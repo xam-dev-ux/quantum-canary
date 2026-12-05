@@ -12,7 +12,8 @@
     "typecheck": "tsc --noEmit",
     "build:web": "tsx scripts/build-web.ts",
     "web": "tsx scripts/serve-web.ts",
-    "record": "node --use-system-ca --import tsx scripts/record-demo.ts"
+    "record": "node --use-system-ca --import tsx scripts/record-demo.ts",
+    "media": "node --use-system-ca --import tsx scripts/make-media.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.17.0",

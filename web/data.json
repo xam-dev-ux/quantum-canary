@@ -61,106 +61,6 @@
  },
  "readings": [
   {
-   "at": "2026-12-05T15:00:39.713Z",
-   "status": "published",
-   "txid": "7cf89236c67321d5b8017086ab7d9094e164307cb4e17ec55858a9e88c49fc8b",
-   "simulated": false,
-   "level": "NOTICE",
-   "confidenceBps": 8000,
-   "ttlSeconds": 600,
-   "satsMoved": 5000000000,
-   "label": "likely owner migration",
-   "verdict": "Likely owner migration: 50 BTC from 1 old coin. 100% of value goes to outputs that keep the public key hidden; one old coin, created in block 32512.",
-   "signals": [
-    {
-     "id": "destination-hides-key",
-     "points": "migration",
-     "detail": "100% of value goes to outputs that keep the public key hidden"
-    },
-    {
-     "id": "single-old-input",
-     "points": "migration",
-     "detail": "one old coin, created in block 32512"
-    }
-   ],
-   "tx": "0x711f06a5a52a8be4e77eb0c0e79663c63e9858877a80df12379f5a7b337f8f50"
-  },
-  {
-   "at": "2026-12-05T15:01:02.039Z",
-   "status": "published",
-   "txid": "8d27b105b70a3cddd72d017118df01668ba07984b0e9159627bd4901b485c58b",
-   "simulated": false,
-   "level": "NOTICE",
-   "confidenceBps": 8000,
-   "ttlSeconds": 600,
-   "satsMoved": 5000000000,
-   "label": "likely owner migration",
-   "verdict": "Likely owner migration: 50 BTC from 1 old coin. 100% of value goes to outputs that keep the public key hidden; one old coin, created in block 30629.",
-   "signals": [
-    {
-     "id": "destination-hides-key",
-     "points": "migration",
-     "detail": "100% of value goes to outputs that keep the public key hidden"
-    },
-    {
-     "id": "single-old-input",
-     "points": "migration",
-     "detail": "one old coin, created in block 30629"
-    }
-   ],
-   "tx": "0xc0e73c033828239875159fb8fd4cb6209328a405fe7e3a33e6315f8602a4ee60"
-  },
-  {
-   "at": "2026-12-05T15:01:24.121Z",
-   "status": "published",
-   "txid": "b117b640cdc078b90eded0c9d45aab859ebeb4c7de1fa3dcd22ead94c635e7cb",
-   "simulated": false,
-   "level": "NOTICE",
-   "confidenceBps": 8000,
-   "ttlSeconds": 600,
-   "satsMoved": 5000000000,
-   "label": "likely owner migration",
-   "verdict": "Likely owner migration: 50 BTC from 1 old coin. 100% of value goes to outputs that keep the public key hidden; one old coin, created in block 33888.",
-   "signals": [
-    {
-     "id": "destination-hides-key",
-     "points": "migration",
-     "detail": "100% of value goes to outputs that keep the public key hidden"
-    },
-    {
-     "id": "single-old-input",
-     "points": "migration",
-     "detail": "one old coin, created in block 33888"
-    }
-   ],
-   "tx": "0x32d2b079e40ff9a640da5abc9cf5cd4669f07d4b8283eba681f379739c6b18c4"
-  },
-  {
-   "at": "2026-12-05T15:01:49.341Z",
-   "status": "published",
-   "txid": "3eada1824dca4739f4ca606c92725632a19b33264a91bacdb34a390603052ff8",
-   "simulated": false,
-   "level": "NOTICE",
-   "confidenceBps": 8000,
-   "ttlSeconds": 600,
-   "satsMoved": 5000000000,
-   "label": "likely owner migration",
-   "verdict": "Likely owner migration: 50 BTC from 1 old coin. 100% of value goes to outputs that keep the public key hidden; one old coin, created in block 33576.",
-   "signals": [
-    {
-     "id": "destination-hides-key",
-     "points": "migration",
-     "detail": "100% of value goes to outputs that keep the public key hidden"
-    },
-    {
-     "id": "single-old-input",
-     "points": "migration",
-     "detail": "one old coin, created in block 33576"
-    }
-   ],
-   "tx": "0xf50ccc8d4740c487348370cbb6c05d229aca9b8e675ec4715e5d20f42e311318"
-  },
-  {
    "at": "2026-12-05T15:16:00.574Z",
    "status": "published",
    "txid": "7cf89236c67321d5b8017086ab7d9094e164307cb4e17ec55858a9e88c49fc8b",
@@ -259,31 +159,6 @@
     }
    ],
    "tx": "0x165d15494017a39cb0a4ac1200c1bc6fd1aa75804f12b2e15f8c5fa10fb8d682"
-  },
-  {
-   "at": "2026-12-05T15:17:10.339Z",
-   "status": "published",
-   "txid": "simulated-sweep-1",
-   "simulated": true,
-   "level": "ALERT",
-   "confidenceBps": 6000,
-   "ttlSeconds": 3600,
-   "satsMoved": 70000000000,
-   "label": "pattern consistent with an unauthorized sweep",
-   "verdict": "[SIMULATED] Pattern consistent with an unauthorized sweep: 700 BTC from 14 old coins. 100% of value goes to outputs that keep the public key hidden; 14 old coins, created 73700 blocks apart (look unrelated).",
-   "signals": [
-    {
-     "id": "destination-hides-key",
-     "points": "migration",
-     "detail": "100% of value goes to outputs that keep the public key hidden"
-    },
-    {
-     "id": "several-old-inputs",
-     "points": "sweep",
-     "detail": "14 old coins, created 73700 blocks apart (look unrelated)"
-    }
-   ],
-   "tx": "0xac2982ffa25e405a5a93cffe6e324611c6a0482eefe99a3cc408da0a3f24f178"
   },
   {
    "at": "2026-12-05T19:07:05.720Z",
