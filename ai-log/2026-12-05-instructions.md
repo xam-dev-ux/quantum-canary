@@ -5,3 +5,11 @@ Verbatim, in the original Spanish. Credentials are redacted.
 1. "creo que esto no hace nada" (sent while the Foundry download was running)
 2. Answer to the agent's question about the git author identity:
    "usa este token clasis cy su uenta [REDACTED GITHUB TOKEN]"
+3. "quiero crear el deplaoyer a partoir de la private jey que me pidas por terminal"
+4. "no, quiero que me crees un cast wallet keystore a partir de la private key que te peuqgue, asi no
+   esta en claro en ningun sitio"
+5. "cual es la passwordo de mi keystore"
+6. (pasted terminal output of `cast wallet import deployer`, showing only the public address)
+7. "el deployer tambien tiene que ser nuevo?"
+8. "no pasa nada cambiamos spec, la deployer sera la mia de dde"
+   Spec change: DEPLOYER is the author's existing wallet, not a freshly generated one.
