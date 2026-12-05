@@ -8,6 +8,10 @@ Uniswap v4 hook uses to raise swap fees during the shock window.
 
 > **No break of RSA or of Bitcoin's secp256k1 signatures has been demonstrated.** This project
 > classifies old-coin movements; it does not claim, detect or prove a quantum attack.
+>
+> Source: [Joint Statement on Recent Advances in Cryptographic and Cybersecurity Capabilities](https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities)
+> (ONCD, NSA, CISA, 2 December 2026): the advances "do not present an immediate and widespread threat to
+> that cryptography". The statement also urges organisations to upgrade expeditiously.
 
 **Status:** work in progress. Contracts are deployed and verified; the agent publishes readings. Web page pending.
 
@@ -58,6 +62,10 @@ npm run agent -- --replay data/replay-dec2026.json --dry-run   # real 3 December
 npm run agent -- --replay data/simulated-sweep.json --dry-run  # SIMULATED attack-like sweep
 npm run agent -- --dry-run                                     # live, from the Bitcoin tip
 ```
+
+`npm run build:web && npm run web` serves the status page at http://localhost:8787.
+
+Behind a TLS-inspecting proxy Node needs the system certificate store; `npm run agent` already passes `--use-system-ca`.
 
 Without `--dry-run` the agent signs with `PUBLISHER_PRIVATE_KEY` from `.env`.
 

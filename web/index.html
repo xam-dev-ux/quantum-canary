@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantum Canary</title>
+<link rel="icon" href="data:,">
+<style>
+  :root { --bg:#0f1216; --card:#181d24; --line:#2a313b; --text:#e8ecf1; --dim:#9aa5b3; --link:#7cb8ff; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.5 system-ui, sans-serif; }
+  main { max-width:920px; margin:0 auto; padding:24px 16px 48px; }
+  h1 { margin:0 0 4px; } h2 { margin:32px 0 10px; font-size:1.15rem; }
+  a { color:var(--link); } .dim { color:var(--dim); font-size:.9rem; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin-bottom:10px; }
+  .note { border-left:4px solid #5aa469; }
+  .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:10px; }
+  .big { font-size:1.7rem; font-weight:700; }
+  .badge { display:inline-block; padding:1px 9px; border-radius:999px; font-weight:700; font-size:.8rem; color:#0f1216; }
+  .CALM{background:#7fd18b} .NOTICE{background:#f2d35e} .ELEVATED{background:#f5a25d} .ALERT{background:#f47272} .SIM{background:#c79bf2}
+  .scroll { overflow-x:auto; } table { border-collapse:collapse; width:100%; }
+  th,td { text-align:right; padding:7px 10px; border-bottom:1px solid var(--line); white-space:nowrap; }
+  th:first-child,td:first-child,th:nth-child(2),td:nth-child(2) { text-align:left; }
+  ul { margin:6px 0 0; padding-left:18px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Quantum Canary</h1>
+  <div class="dim">Old Bitcoin coins move. A Uniswap v4 pool on Base Sepolia raises its fee for a while.</div>
+
+  <div class="card note" style="margin-top:16px">
+    <strong>No break of RSA or of Bitcoin's secp256k1 signatures has been demonstrated.</strong>
+    This tool classifies movements of old coins with fixed rules and a stated confidence. It is evidence, not proof,
+    and it is meant to reduce panic. The <a href="https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities" target="_blank" rel="noopener">joint US statement of 2 December 2026</a> (ONCD, NSA, CISA) assessed that the recent advances do not present an immediate and widespread threat to that cryptography. Everything onchain here is testnet with mock tokens.
+  </div>
+
+  <h2>Canary status</h2>
+  <div class="stats">
+    <div class="card"><div class="dim">Level</div><div class="big"><span id="level" class="badge">...</span></div></div>
+    <div class="card"><div class="dim">Confidence</div><div class="big" id="confidence">-</div></div>
+    <div class="card"><div class="dim">Expires in</div><div class="big" id="expires">-</div></div>
+    <div class="card"><div class="dim">Hook fee now</div><div class="big" id="fee">-</div></div>
+  </div>
+  <div class="dim" id="status">Reading Base Sepolia...</div>
+
+  <h2>Classified movements</h2>
+  <div id="readings"></div>
+
+  <h2>With and without the hook</h2>
+  <div class="dim">Scripted scenario, not a backtest. LP position minus holding, in USD, for a $10M pool after an informed sale of 2% of the BTC side.</div>
+  <div class="card scroll"><table>
+    <thead><tr><th>Reference drop</th><th>Reading (fee)</th><th>Static 0.05% pool</th><th>Hook pool</th></tr></thead>
+    <tbody id="comparison"></tbody>
+  </table></div>
+  <div class="dim">Assumptions that favour the hook: the informed seller trades the same size whatever the fee, no ordinary volume
+    is driven away, and the reading arrives before the trade, at its peak fee. On a large move the hook reduces the loss, it does not remove it.</div>
+
+  <h2>Contracts</h2>
+  <div class="card" id="contracts"></div>
+</main>
+
+<script type="module">
+import { createPublicClient, http, parseAbi } from "https://esm.sh/viem@2.58.10";
+import { baseSepolia } from "https://esm.sh/viem@2.58.10/chains";
+
+const NAMES = ["CALM", "NOTICE", "ELEVATED", "ALERT"];
+const $ = (id) => document.getElementById(id);
+// Verdicts come from onchain-publishing code: always set as text, never as HTML.
+function el(tag, props = {}, ...children) {
+  const node = Object.assign(document.createElement(tag), props);
+  node.append(...children);
+  return node;
+}
+const link = (href, text) => el("a", { href, target: "_blank", rel: "noopener", textContent: text });
+const usd = (v) => (v > 0 ? "+" : "") + v.toLocaleString("en-US");
+
+const data = await (await fetch("data.json")).json();
+const { deployments: d, comparison, readings } = data;
+
+for (const r of [...readings].reverse()) {
+  const head = el("div", {},
+    el("span", { className: `badge ${r.level}`, textContent: r.level }), " ",
+    ...(r.simulated ? [el("span", { className: "badge SIM", textContent: "SIMULATED" }), " "] : []),
+    `${r.satsMoved / 1e8} BTC, ${r.confidenceBps / 100}% confidence `);
+  const tx = r.simulated ? el("span", { textContent: r.txid }) : link(`https://mempool.space/tx/${r.txid}`, `${r.txid.slice(0, 16)}...`);
+  $("readings").append(el("div", { className: "card" },
+    head,
+    el("div", { textContent: r.verdict }),
+    el("ul", { className: "dim" }, ...r.signals.map((s) => el("li", { textContent: `${s.id}: ${s.detail}` }))),
+    el("div", { className: "dim" }, "Bitcoin tx ", tx, " | ", link(`https://sepolia.basescan.org/tx/${r.tx}`, "publication on Basescan"))));
+}
+
+for (const row of comparison.rows) {
+  $("comparison").append(el("tr", {},
+    el("td", { textContent: `${row.dropBps / 100}%` }),
+    el("td", { textContent: `${row.reading}, ${row.hookFeePips / 10000}%` }),
+    el("td", { textContent: usd(row.lpMinusHoldNoHookUsd) }),
+    el("td", { textContent: usd(row.lpMinusHoldHookUsd) })));
+}
+
+for (const name of ["canaryFeed", "hook", "poolManager", "mBTC", "mUSDC"]) {
+  $("contracts").append(el("div", {}, `${name}: `, link(`https://sepolia.basescan.org/address/${d[name]}`, d[name])));
+}
+
+const client = createPublicClient({ chain: baseSepolia, transport: http() });
+const feedAbi = parseAbi(["function current() view returns ((uint8 level, uint16 confidenceBps, uint64 publishedAt, uint64 expiresAt, bytes32 btcTxid, uint64 satsMoved))"]);
+const hookAbi = parseAbi(["function currentFee() view returns (uint24)"]);
+let reading;
+
+function countdown() {
+  if (!reading) return;
+  const left = Number(reading.expiresAt) - Math.floor(Date.now() / 1000);
+  $("expires").textContent = left > 0 ? `${Math.floor(left / 60)}m ${String(left % 60).padStart(2, "0")}s` : "-";
+}
+
+async function refresh() {
+  try {
+    const [current, fee] = await Promise.all([
+      client.readContract({ address: d.canaryFeed, abi: feedAbi, functionName: "current" }),
+      client.readContract({ address: d.hook, abi: hookAbi, functionName: "currentFee" }),
+    ]);
+    reading = current;
+    $("level").textContent = NAMES[current.level];
+    $("level").className = `badge ${NAMES[current.level]}`;
+    $("confidence").textContent = current.expiresAt ? `${current.confidenceBps / 100}%` : "-";
+    $("fee").textContent = `${(fee / 10000).toFixed(3)}%`;
+    $("status").textContent = `Live from Base Sepolia, updated ${new Date().toLocaleTimeString()}`;
+    countdown();
+  } catch (err) {
+    $("status").textContent = `Could not read Base Sepolia: ${err.shortMessage ?? err.message}`;
+  }
+}
+refresh();
+setInterval(refresh, 8000);
+setInterval(countdown, 1000);
+</script>
+</body>
+</html>

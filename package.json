@@ -9,7 +9,9 @@
     "wallets": "tsx scripts/gen-wallets.ts",
     "agent": "node --use-system-ca --import tsx agent/index.ts",
     "test": "tsx --test agent/classifier.test.ts",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "build:web": "tsx scripts/build-web.ts",
+    "web": "tsx scripts/serve-web.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.17.0",

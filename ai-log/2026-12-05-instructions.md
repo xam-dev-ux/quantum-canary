@@ -16,3 +16,5 @@ Verbatim, in the original Spanish. Credentials are redacted.
 9. "no subas en nngun lado mi keustore ni password ni clave"
 10. "que hag ahora" / "que hace la 1"
 11. Pasted outputs of the human-run gate, deployment and PUBLISHER funding transactions.
+12. Pasted output of the human-run replay (first published reading).
+13. "sigue haz todo l oque pueda savanzar"
