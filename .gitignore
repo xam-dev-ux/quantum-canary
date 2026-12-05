@@ -1,0 +1,24 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# dependencies and build outputs
+node_modules/
+out/
+dist/
+build/
+artifacts/
+cache/
+cache_forge/
+broadcast/
+coverage/
+typechain-types/
+.next/
+.vercel/
+
+# local tooling and API cache
+tools/
+.cache/
+data/cache/
+*.log
