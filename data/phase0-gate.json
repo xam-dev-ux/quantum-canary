@@ -1,0 +1,8 @@
+{
+  "chainId": 84532,
+  "poolManager": "0x05E73354cFDd6745C338b50BcFDfA3Aa6fA03408",
+  "gateHook": "0x4e6569781c496764e6509362F1871D30D2ec4080",
+  "swapTx": "0x9ccd8f3cb76cbc05187b4d973ff8827057bc06e4f73d60b029d7ee523ecbf70d",
+  "expectedFeePips": 12345,
+  "feeInSwapEventPips": 12345
+}
