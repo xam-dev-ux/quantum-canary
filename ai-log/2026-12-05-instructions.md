@@ -13,3 +13,6 @@ Verbatim, in the original Spanish. Credentials are redacted.
 7. "el deployer tambien tiene que ser nuevo?"
 8. "no pasa nada cambiamos spec, la deployer sera la mia de dde"
    Spec change: DEPLOYER is the author's existing wallet, not a freshly generated one.
+9. "no subas en nngun lado mi keustore ni password ni clave"
+10. "que hag ahora" / "que hace la 1"
+11. Pasted outputs of the human-run gate, deployment and PUBLISHER funding transactions.

@@ -1,0 +1,75 @@
+{
+    "simulated":  true,
+    "description":  "SIMULATED scenario for the demo. These transactions do not exist on Bitcoin.",
+    "transactions":  [
+                         {
+                             "txid":  "simulated-sweep-1",
+                             "blockHeight":  0,
+                             "oldInputs":  [
+                                               {
+                                                   "coinHeight":  1200,
+                                                   "sats":  5000000000
+                                               },
+                                               {
+                                                   "coinHeight":  6400,
+                                                   "sats":  5000000000
+                                               },
+                                               {
+                                                   "coinHeight":  11800,
+                                                   "sats":  5000000000
+                                               },
+                                               {
+                                                   "coinHeight":  17300,
+                                                   "sats":  5000000000
+                                               },
+                                               {
+                                                   "coinHeight":  22900,
+                                                   "sats":  5000000000
+                                               },
+                                               {
+                                                   "coinHeight":  28100,
+                                                   "sats":  5000000000
+                                               },
+                                               {
+                                                   "coinHeight":  33900,
+                                                   "sats":  5000000000
+                                               },
+                                               {
+                                                   "coinHeight":  39500,
+                                                   "sats":  5000000000
+                                               },
+                                               {
+                                                   "coinHeight":  44200,
+                                                   "sats":  5000000000
+                                               },
+                                               {
+                                                   "coinHeight":  51800,
+                                                   "sats":  5000000000
+                                               },
+                                               {
+                                                   "coinHeight":  57300,
+                                                   "sats":  5000000000
+                                               },
+                                               {
+                                                   "coinHeight":  63000,
+                                                   "sats":  5000000000
+                                               },
+                                               {
+                                                   "coinHeight":  68400,
+                                                   "sats":  5000000000
+                                               },
+                                               {
+                                                   "coinHeight":  74900,
+                                                   "sats":  5000000000
+                                               }
+                                           ],
+                             "outputs":  [
+                                             {
+                                                 "type":  "v0_p2wpkh",
+                                                 "address":  "simulated-address",
+                                                 "sats":  70000000000
+                                             }
+                                         ]
+                         }
+                     ]
+}

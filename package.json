@@ -6,9 +6,13 @@
     "node": ">=22"
   },
   "scripts": {
-    "wallets": "tsx scripts/gen-wallets.ts"
+    "wallets": "tsx scripts/gen-wallets.ts",
+    "agent": "node --use-system-ca --import tsx agent/index.ts",
+    "test": "tsx --test agent/classifier.test.ts",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0",
     "viem": "^2.58.10"
   },
   "devDependencies": {
