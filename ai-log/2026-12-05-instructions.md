@@ -37,3 +37,6 @@ Verbatim, in the original Spanish. Credentials are redacted.
 25. "suena muy a maquina, puede sponer voz de hombre y que suen mas natural?" (declined; a recorder
     for the human's own voice was offered instead).
 26. "grabado" (the human recorded the 23 narration lines).
+27. "despliega el contrato en maiinet" and "base mainnet, despliega solo los contatos y verificalos"
+    Spec change: besides Base Sepolia, deploy only CanaryFeed and the hook to Base mainnet. The
+    agent advised against it first (unaudited code, real chain); the human decided to proceed.
