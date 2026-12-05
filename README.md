@@ -9,7 +9,7 @@ Uniswap v4 hook uses to raise swap fees during the shock window.
 > **No break of RSA or of Bitcoin's secp256k1 signatures has been demonstrated.** This project
 > classifies old-coin movements; it does not claim, detect or prove a quantum attack.
 
-**Status:** work in progress. Contracts are deployed and verified; the agent is being built.
+**Status:** work in progress. Contracts are deployed and verified; the agent publishes readings. Web page pending.
 
 ## Deployed on Base Sepolia
 
@@ -26,6 +26,83 @@ Uniswap v4 hook uses to raise swap fees during the shock window.
 `poolManager` is the official Uniswap v4 deployment. The swap and liquidity routers are our own
 copies of the v4-core test routers (`PoolSwapTest`, `PoolModifyLiquidityTest`). mBTC and mUSDC
 are mock tokens.
+
+## How it works
+
+```
+Bitcoin mainnet (read-only, mempool.space)
+        |  new blocks
+        v
+Canary agent (agent/)
+  1. watcher: find spends of old P2PK outputs
+  2. classifier: deterministic rules -> level + confidence (CLASSIFIER.md)
+  3. explanation: optional LLM, template fallback; never decides the level
+  4. publisher: CanaryFeed.publish
+        |
+        v
+Base Sepolia: CanaryFeed  <-- read on every swap --  QuantumCanaryHook  -->  Uniswap v4 pool
+```
+
+Fees: CALM 0.05%, NOTICE 0.15%, ELEVATED 0.5%, ALERT 1% at publication, decaying linearly to 0.05%
+at expiry. The hook has an immutable cap and falls back to the base fee if the feed fails.
+
+## Run it
+
+Needs Node 22+ and Foundry. Clone with `--recurse-submodules`.
+
+```
+npm install
+forge test
+npm test
+npm run agent -- --replay data/replay-dec2026.json --dry-run   # real 3 December 2026 movements
+npm run agent -- --replay data/simulated-sweep.json --dry-run  # SIMULATED attack-like sweep
+npm run agent -- --dry-run                                     # live, from the Bitcoin tip
+```
+
+Without `--dry-run` the agent signs with `PUBLISHER_PRIVATE_KEY` from `.env`.
+
+## Comparison: with and without the hook
+
+**A scripted scenario that shows the mechanism. It is not a backtest.** Reproduce with
+`forge test --match-contract CompareTest -vv`; raw output in [data/comparison.json](data/comparison.json).
+
+Two pools with identical full-range liquidity (scaled to $10M). Each takes an informed sale of 2% of
+the pool's BTC side, then the reference price drops, then an arbitrageur trades until no profit is
+left after fees. The figure is the LP position minus simply holding the deposit, in USD.
+
+| Reference drop | Reading (fee) | Static 0.05% pool | Hook pool |
+|---|---|---|---|
+| 0% (false alarm) | NOTICE (0.15%) | +98 | +294 |
+| 0% (false alarm) | ALERT (1%) | +98 | +1,853 |
+| 2% | NOTICE (0.15%) | -432 | -289 |
+| 2% | ALERT (1%) | -432 | +822 |
+| 5% | NOTICE (0.15%) | -3,144 | -3,023 |
+| 5% | ALERT (1%) | -3,144 | -2,082 |
+
+Read it with these assumptions, several of which favour the hook:
+
+- The informed seller trades the same size whatever the fee. In reality a higher fee would shrink or
+  reroute that flow.
+- There is no ordinary trading flow, so the volume a higher fee would drive away (and its lost fee
+  income) is not counted. The 0% rows overstate the benefit of a false alarm for this reason.
+- Trades happen in the block the reading is published, so the fee is at its peak. It decays after.
+- The reading is assumed to arrive before the informed trade. Bitcoin confirmation and agent
+  latency can make it arrive too late.
+- On a 5% move the hook reduces the LP loss; it does not remove it.
+
+## What is real and what is simulated
+
+| Real | Simulated or mock |
+|---|---|
+| The 3 December 2026 Bitcoin transactions in the replay file | The attack-like sweep (labelled `[SIMULATED]`, including onchain) |
+| Contracts and published readings on Base Sepolia | mBTC, mUSDC and their price |
+| The classifier rules and their output | The comparison scenario |
+
+## Prior art
+
+Dynamic fees that react to volatility are not new: for example Trader Joe's Liquidity Book variable
+fee and Algebra's adaptive fee. What this project tries is reacting to a **cause on another chain**,
+possibly before the pool price moves, with an explainable classification.
 
 ## Scope
 

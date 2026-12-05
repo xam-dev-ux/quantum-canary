@@ -16,6 +16,8 @@ Tool: Claude Code (Anthropic), model Claude Sonnet 5.5. The initial spec is in
 | `data/replay-dec2026.json` | AI-assisted | Txids found by the AI in a CoinDesk article and checked against mempool.space |
 | `data/simulated-sweep.json` | AI-generated | Fictional scenario, labelled as simulated |
 | `agent/`, `CLASSIFIER.md` | AI-generated | Signals and level mapping from the spec; thresholds and confidence values chosen by the AI |
+| `contracts/test/Compare.t.sol`, `data/comparison.json` | AI-generated | Replaces the planned `scripts/compare.ts` with a local Foundry simulation |
+| `FEEDBACK.md` | AI-drafted | To be edited by the human |
 
 At runtime the agent can call a Claude model to word each verdict. The model never chooses the level.
 

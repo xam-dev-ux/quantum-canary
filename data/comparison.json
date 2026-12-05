@@ -1,0 +1,13 @@
+{
+  "kind": "scripted scenario, not a backtest",
+  "poolUsd": 10000000,
+  "informedSaleBpsOfPool": 200,
+  "rows": [
+    {"reading":"migration (NOTICE)","dropBps":0,"hookFeePips":1500,"lpMinusHoldNoHookUsd":98,"lpMinusHoldHookUsd":294},
+    {"reading":"attack-like (ALERT)","dropBps":0,"hookFeePips":10000,"lpMinusHoldNoHookUsd":98,"lpMinusHoldHookUsd":1853},
+    {"reading":"migration (NOTICE)","dropBps":200,"hookFeePips":1500,"lpMinusHoldNoHookUsd":-432,"lpMinusHoldHookUsd":-289},
+    {"reading":"attack-like (ALERT)","dropBps":200,"hookFeePips":10000,"lpMinusHoldNoHookUsd":-432,"lpMinusHoldHookUsd":822},
+    {"reading":"migration (NOTICE)","dropBps":500,"hookFeePips":1500,"lpMinusHoldNoHookUsd":-3144,"lpMinusHoldHookUsd":-3023},
+    {"reading":"attack-like (ALERT)","dropBps":500,"hookFeePips":10000,"lpMinusHoldNoHookUsd":-3144,"lpMinusHoldHookUsd":-2082}
+  ]
+}
