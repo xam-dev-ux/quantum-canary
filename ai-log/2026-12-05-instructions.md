@@ -22,3 +22,8 @@ Verbatim, in the original Spanish. Credentials are redacted.
 15. "no ponemos voz, pon tu subtitulos"
 16. Pasted ETHGlobal submission guidelines (live deployment, public repository, 2-4 minute video at
     720p or better with audio and no music).
+17. "crea tu el repo asegurate que no subves keystores ni private jeys"
+18. "haz el push y todo" / "haz tu todo, commit add y push"
+19. "tienes ya el token classic" / "prueba de nuevo" (the agent created the public repository and
+    pushed with the human's token; the token is not stored in the repository)
+20. Pasted Vercel 404 page.
