@@ -36,3 +36,4 @@ Verbatim, in the original Spanish. Credentials are redacted.
     event requires human narration).
 25. "suena muy a maquina, puede sponer voz de hombre y que suen mas natural?" (declined; a recorder
     for the human's own voice was offered instead).
+26. "grabado" (the human recorded the 23 narration lines).
