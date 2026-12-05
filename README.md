@@ -13,7 +13,9 @@ Uniswap v4 hook uses to raise swap fees during the shock window.
 > (ONCD, NSA, CISA, 2 December 2026): the advances "do not present an immediate and widespread threat to
 > that cryptography". The statement also urges organisations to upgrade expeditiously.
 
-**Status:** work in progress. Contracts are deployed and verified; the agent publishes readings. Web page pending.
+**Status:** work in progress. Contracts are deployed and verified; the agent publishes readings.
+
+**Live status page:** https://quantum-canary-n38t.vercel.app
 
 ## Deployed on Base Sepolia
 

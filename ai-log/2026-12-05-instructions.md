@@ -27,3 +27,5 @@ Verbatim, in the original Spanish. Credentials are redacted.
 19. "tienes ya el token classic" / "prueba de nuevo" (the agent created the public repository and
     pushed with the human's token; the token is not stored in the repository)
 20. Pasted Vercel 404 page.
+21. "por que nbo veo archivos en el explorr en vscode" and pasted Vercel deployment details. The
+    human created the Vercel project.
