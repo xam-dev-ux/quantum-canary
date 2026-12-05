@@ -25,6 +25,7 @@ Tool: Claude Code (Anthropic), model Claude Sonnet 5.5. The initial spec is in
 | `scripts/record-demo.ts`, demo video capture and English subtitles | AI-generated | Requested by the human; the AI ran the recording, including its testnet publications |
 | Anti-FUD source link | AI-assisted | Found by the AI; to be checked by the human |
 | `media/`, `scripts/make-media.ts` | AI-generated | Logo and cover drawn in SVG; screenshots of the real site and agent output |
+| `scripts/voice-recorder.ts` | AI-generated | Page for the human to record the narration line by line |
 
 At runtime the agent can call a Claude model to word each verdict. The model never chooses the level.
 

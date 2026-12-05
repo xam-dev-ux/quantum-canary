@@ -31,3 +31,8 @@ Verbatim, in the original Spanish. Credentials are redacted.
     human created the Vercel project.
 22. Pasted output of the human-run demo swap.
 23. Pasted ETHGlobal submission form fields (text fields, then logo, cover and screenshots).
+24. "conviertelo en mp4" and "quiero que le anadas el audio generado por ti mediante alguna herrmaienta"
+    (a local synthetic-voice version was produced outside the repository, with a warning that the
+    event requires human narration).
+25. "suena muy a maquina, puede sponer voz de hombre y que suen mas natural?" (declined; a recorder
+    for the human's own voice was offered instead).
