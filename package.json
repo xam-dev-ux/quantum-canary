@@ -11,7 +11,8 @@
     "test": "tsx --test agent/classifier.test.ts",
     "typecheck": "tsc --noEmit",
     "build:web": "tsx scripts/build-web.ts",
-    "web": "tsx scripts/serve-web.ts"
+    "web": "tsx scripts/serve-web.ts",
+    "record": "node --use-system-ca --import tsx scripts/record-demo.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.17.0",
@@ -19,6 +20,7 @@
   },
   "devDependencies": {
     "@types/node": "^26.6.11",
+    "playwright": "^1.65.2",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2"
   }

@@ -18,3 +18,7 @@ Verbatim, in the original Spanish. Credentials are redacted.
 11. Pasted outputs of the human-run gate, deployment and PUBLISHER funding transactions.
 12. Pasted output of the human-run replay (first published reading).
 13. "sigue haz todo l oque pueda savanzar"
+14. "puedes hace rtu todo y grabar con playrights?"
+15. "no ponemos voz, pon tu subtitulos"
+16. Pasted ETHGlobal submission guidelines (live deployment, public repository, 2-4 minute video at
+    720p or better with audio and no music).
